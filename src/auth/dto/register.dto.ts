@@ -6,7 +6,6 @@ export class RegisterDto {
   name?: string;
 
   @IsString()
-  @IsOptional()
   email: string;
 
   @IsString()

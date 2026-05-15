@@ -6,10 +6,13 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
 import { TodosService } from './todos.service';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { CurrentUser } from '../auth/current-user.decorator';
 
 @Controller('todos')
 export class TodosController {
@@ -25,6 +28,14 @@ export class TodosController {
     return this.todosService.findAll();
   }
 
+  @UseGuards(JwtAuthGuard)
+  @Get('private')
+  privateRoute(@CurrentUser() user: { id: string; email: string }) {
+    return {
+      message: 'Rota liberada',
+      user,
+    };
+  }
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.todosService.findOne(id);
